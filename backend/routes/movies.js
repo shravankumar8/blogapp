@@ -5,8 +5,12 @@ const Movie = require("../models/movie");
 const router = express.Router();
 
 router.get("/", async (req, res) => {
-  const movies = await Movie.find().sort("title");
-  res.send(movies);
+  try {
+    const movies = await Movie.find().sort("title");
+    res.send(movies);
+  } catch (err) {
+    res.status(500).send({ error: "Failed to fetch movies" });
+  }
 });
 
 router.get("/:id", validateId, async (req, res) => {
